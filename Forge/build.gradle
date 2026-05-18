@@ -86,6 +86,7 @@ dependencies {
     runtimeOnly "com.natamus.collective-ml:collective-forge:${minecraft_version}-${collective_version}"
     compileOnly "com.natamus.collective-ml:collective-forge:${minecraft_version}-${collective_version}"
     compileOnly "com.natamus.collective-ml:collective:${minecraft_version}-${collective_version}"
+    compileOnly("io.wispforest:accessories-common:${accessories_version}-mojmap") { transitive = false }
 }
 
 tasks.withType(Jar).configureEach {

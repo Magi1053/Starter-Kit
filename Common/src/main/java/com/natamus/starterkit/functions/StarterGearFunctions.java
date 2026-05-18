@@ -7,6 +7,7 @@ import com.natamus.collective.functions.MessageFunctions;
 import com.natamus.collective.functions.TaskFunctions;
 import com.natamus.collective.implementations.networking.api.Dispatcher;
 import com.natamus.starterkit.config.ConfigHandler;
+import com.natamus.starterkit.compat.AccessoriesCompat;
 import com.natamus.starterkit.data.Constants;
 import com.natamus.starterkit.data.Variables;
 import com.natamus.starterkit.networking.packets.ToClientAskIfModIsInstalledPacket;
@@ -139,9 +140,12 @@ public class StarterGearFunctions {
 					toAddAfter.add(itemStack.copy());
 				}
 			}
+
+			AccessoriesCompat.addCurrentAccessories(player, toAddAfter);
 		}
 
-		GearFunctions.setPlayerGearFromGearString(player, kitGearString, ConfigHandler.usePotionEffectsInStarterKit);
+		GearFunctions.setPlayerGearFromGearString(player, AccessoriesCompat.stripAccessoriesFromGearString(kitGearString), ConfigHandler.usePotionEffectsInStarterKit);
+		AccessoriesCompat.setPlayerAccessoriesFromGearString(player, kitGearString);
 
 		if (!toAddAfter.isEmpty()) {
 			for (ItemStack itemStackToAdd : toAddAfter) {
@@ -161,6 +165,7 @@ public class StarterGearFunctions {
 
 	public static String createStarterKitFile(Player player, String kitName, boolean adding) {
 		String playerGearString = GearFunctions.getGearStringFromPlayer(player, ConfigHandler.usePotionEffectsInStarterKit);
+		playerGearString = AccessoriesCompat.appendPlayerAccessoriesToGearString(player, playerGearString);
 
 		if (!adding) {
 			moveAllKitsToInactive();

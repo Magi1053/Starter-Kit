@@ -42,6 +42,10 @@ subprojects {
             name = "Serilum Maven"
             url = "https://github.com/Serilum/.maven/raw/maven/"
         }
+        maven {
+            name = "Wisp Forest Maven"
+            url = "https://maven.wispforest.io/releases"
+        }
     }
 
     tasks.withType(JavaCompile).configureEach {
@@ -59,4 +63,27 @@ subprojects {
 
         duplicatesStrategy 'include'
     }
+}
+
+tasks.register('universalJar', Jar) {
+    group = 'build'
+    description = 'Packages Fabric, Forge, and NeoForge outputs into a single multi-loader mod jar.'
+
+    dependsOn ':Fabric:remapJar', ':Forge:jar', ':NeoForge:jar'
+
+    archiveBaseName = mod_name
+    archiveVersion = "${minecraft_version}-${version}"
+    destinationDirectory = layout.buildDirectory.dir('libs')
+
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+
+    manifest {
+        attributes([
+                "MixinConfigs" : "${mod_id}.mixins.json"
+        ])
+    }
+
+    from(zipTree(project(':Fabric').tasks.named('remapJar').flatMap { it.archiveFile }))
+    from(zipTree(project(':Forge').tasks.named('jar').flatMap { it.archiveFile }))
+    from(zipTree(project(':NeoForge').tasks.named('jar').flatMap { it.archiveFile }))
 }

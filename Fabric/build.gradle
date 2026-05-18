@@ -32,6 +32,7 @@ dependencies {
 
     modImplementation "com.natamus.collective-ml:collective-fabric:${minecraft_version}-${collective_version}"
     modCompileOnly "com.natamus.collective-ml:collective:${minecraft_version}-${collective_version}"
+    compileOnly("io.wispforest:accessories-common:${accessories_version}-mojmap") { transitive = false }
 }
 
 loom {
